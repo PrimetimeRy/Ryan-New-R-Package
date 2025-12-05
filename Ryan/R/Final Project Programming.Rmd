@@ -1,0 +1,76 @@
+---
+title: "Final Project Programming"
+author: "Ryan Richard"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Ryan Package Age Functions Demo}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+
+```{r load-data}
+library(ggplot2)
+
+# All the functions
+Persons_age <- function(age = 35){
+paste("I am", age)
+}
+
+age_result <- function(age) structure(list(age = age), class = "age_result")
+
+print.age_result <- function (x, ...) {
+  cat("Calculated Age:", x$age, "years\n")
+}
+
+Mean_age <- function(ages){
+  if (!is.numeric(ages)) {
+    stop("Input must be numeric")
+    
+  }
+  mean(ages, na.rm = TRUE)
+} 
+
+Plotting_ages <- function(df) {
+ggplot2::ggplot(df, ggplot2:: aes(x = age)) +
+  ggplot2::geom_histogram()
+}
+
+```
+
+```{r calculating age}
+#The calculation
+Persons_age(35)
+
+#Default Numeric
+Persons_age()
+```
+
+```{r S3}
+# Implementation of S3 object age
+my_age <- age_result(25)
+
+# Delivering the object with the s3 method
+print(my_age)
+```
+
+```{r Mean}
+
+# Calculating the mean from the group of ages
+ages <- c(27, 28, 38, 52, 65, 44)
+Mean_age(ages)
+```
+
+```{r plotting}
+# Plotting the ages through the data frame displaying a histogram
+ 
+df <- data.frame(age = c(27, 28, 38, 52, 44, 65))
+Plotting_ages(df)
+```
+
+Summarization
+- Age calculation
+- Implementing S3 class objects
+- Displaying the mean for all ages
+- Creating plot of age differences 

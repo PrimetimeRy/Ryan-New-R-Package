@@ -1,0 +1,11 @@
+Package: Ryan
+Type: R package
+Title: Age evaluation functions
+Version: 0.0.0.9000
+Authors@R: Ryan Richard
+    person("Ryan", "Richard", , "rrichard286@usf.edu", role = c("aut", "cre"))
+Description: The package delivers functions for calculating age on groups of people
+License: Apache License (>= 2)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
